@@ -680,6 +680,11 @@ h1[tabindex="-1"]:focus{outline:none}
 .chk .mk{margin-inline-start:auto;flex:none;font-family:var(--head);font-weight:700;font-size:var(--fs-s);white-space:nowrap;padding-top:2px}
 .chk.r-ok .mk{color:var(--ok)}.chk.r-bad .mk{color:var(--bad)}.chk.r-miss .mk{color:#A8670A}
 .composer .fb .rule{margin-top:var(--s1)}
+/* result label sits right after the sentence, not at the far edge */
+.chk{justify-content:flex-start}
+.chk>span:not(.mk){flex:0 1 auto}
+.chk .mk{margin-inline-start:var(--s2)!important;font-size:var(--fs-b)!important;padding-top:0!important}
+.chk .mk::before{content:'· ';color:var(--mut);font-weight:400}
 </style>
 </head>
 <body>
