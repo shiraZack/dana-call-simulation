@@ -1323,12 +1323,12 @@ function finish(){
   const byStage=[0,1,2,3,4].map(i=>{const rs=R.filter(r=>r.stage===i);return {n:rs.length,ok:rs.filter(r=>r.first==='ok').length};});
   const strong=byStage.map((b,i)=>b.n&&b.ok===b.n?i:-1).filter(i=>i>=0);
   const weakStages=byStage.map((b,i)=>({i,miss:b.n-b.ok})).filter(x=>x.miss>0).sort((a,b)=>b.miss-a.miss);
-  const nm=state.name||'רכזת';
+  const nm=state.name?', '+state.name:'';
   /* the praise matches the actual result */
   let h1,lead;
-  if(ratio>=0.75&&state.trust>=70){h1=`כל הכבוד, ${nm}!`;lead='ניהלת שיחה שבונה אמון: דנה סומכת עלייך, והביקור בדרך.';}
-  else if(ratio>=0.5){h1=`את בכיוון הנכון, ${nm}`;lead='רוב הרגעים בשיחה עבדו. יש עוד כמה רגעים שכדאי לחזק.';}
-  else{h1=`סיימת את התרגול, ${nm}`;lead='השיחה הזאת הייתה מאתגרת, ובשביל זה מתרגלים. כדאי לעבור עליה שוב, ולשים לב לרגעים המסומנים.';}
+  if(ratio>=0.75&&state.trust>=70){h1=`כל הכבוד${nm}!`;lead='ניהלת שיחה שבונה אמון: דנה סומכת עלייך, והביקור בדרך.';}
+  else if(ratio>=0.5){h1=`את בכיוון הנכון${nm}`;lead='רוב הרגעים בשיחה עבדו. יש עוד כמה רגעים שכדאי לחזק.';}
+  else{h1=`סיימת את התרגול${nm}`;lead='השיחה הזאת הייתה מאתגרת, ובשביל זה מתרגלים. כדאי לעבור עליה שוב, ולשים לב לרגעים המסומנים.';}
   let insight;
   if(!weakStages.length)insight='עברת את כל הרגעים הקריטיים כבר בניסיון הראשון. השלב הבא הוא לתרגל את הטון בשיחה אמיתית, עם המלווה שלך.';
   else{const s=strong.length?`${STRONG[strong[0]]}. `:'';insight=`${s}${WORK[weakStages[0].i]}`;}
