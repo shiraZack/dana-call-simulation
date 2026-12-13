@@ -1197,7 +1197,7 @@ function choose(st,k){
   /* first Dana answers, then the feedback appears */
   setTimeout(()=>{mDana=addMsg('dana',o.r);},600);
   if(st._att===0){setTrust(o.d);state.results[st.id]={id:st.id,title:st.title,stage:st.stage,first:o.s,firstText:plain(o.t()),final:o.s==='ok'?'ok':null};}
-  const head={ok:ui('ok','si-ok')+'מצוין',mid:ui('mid','si-mid')+'כמעט',bad:ui('bad','si-bad')+'לא הפעם'}[o.s];
+  const head={ok:ui('ok','si-ok')+'אלופה!',mid:ui('mid','si-mid')+'כמעט',bad:ui('bad','si-bad')+'לא הפעם'}[o.s];
   setTimeout(()=>waitVoice(()=>{
     let html='';
     if(o.s==='ok'){
